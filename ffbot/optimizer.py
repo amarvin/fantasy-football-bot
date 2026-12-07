@@ -236,15 +236,13 @@ def optimize(df, week, team, positions):
         total_points = sum(points_total[p].varValue for p in PLAYERS)
         discounted_points = value(prob.objective)
         vor = sum(VOR[p] * roster[p].varValue for p in PLAYERS)
-        solutions.append(
-            [
-                this_add,
-                "",
-                total_points - last_total_points,
-                discounted_points - last_discounted_points,
-                vor - last_vor,
-            ]
-        )
+        solutions.append([
+            this_add,
+            "",
+            total_points - last_total_points,
+            discounted_points - last_discounted_points,
+            vor - last_vor,
+        ])
         last_total_points = total_points
         last_discounted_points = discounted_points
         last_vor = vor
@@ -272,15 +270,13 @@ def optimize(df, week, team, positions):
         total_points = sum(points_total[p].varValue for p in PLAYERS)
         discounted_points = value(prob.objective)
         vor = sum(VOR[p] * roster[p].varValue for p in PLAYERS)
-        solutions.append(
-            [
-                this_add,
-                this_drop,
-                total_points - last_total_points,
-                discounted_points - last_discounted_points,
-                vor - last_vor,
-            ]
-        )
+        solutions.append([
+            this_add,
+            this_drop,
+            total_points - last_total_points,
+            discounted_points - last_discounted_points,
+            vor - last_vor,
+        ])
         last_total_points = total_points
         last_discounted_points = discounted_points
         last_vor = vor
@@ -303,15 +299,13 @@ def optimize(df, week, team, positions):
         total_points = sum(points_total[p].varValue for p in PLAYERS)
         discounted_points = value(prob.objective)
         vor = sum(VOR[p] * roster[p].varValue for p in PLAYERS)
-        solutions.append(
-            [
-                this_add,
-                "",
-                total_points - last_total_points,
-                discounted_points - last_discounted_points,
-                vor - last_vor,
-            ]
-        )
+        solutions.append([
+            this_add,
+            "",
+            total_points - last_total_points,
+            discounted_points - last_discounted_points,
+            vor - last_vor,
+        ])
         last_total_points = total_points
         last_discounted_points = discounted_points
         last_vor = vor
@@ -338,15 +332,13 @@ def optimize(df, week, team, positions):
         total_points = sum(points_total[p].varValue for p in PLAYERS)
         discounted_points = value(prob.objective)
         vor = sum(VOR[p] * roster[p].varValue for p in PLAYERS)
-        solutions.append(
-            [
-                this_add,
-                this_drop,
-                total_points - last_total_points,
-                discounted_points - last_discounted_points,
-                vor - last_vor,
-            ]
-        )
+        solutions.append([
+            this_add,
+            this_drop,
+            total_points - last_total_points,
+            discounted_points - last_discounted_points,
+            vor - last_vor,
+        ])
         last_total_points = total_points
         last_discounted_points = discounted_points
         last_vor = vor
