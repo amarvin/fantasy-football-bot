@@ -13,9 +13,10 @@ about = dbc.Container(
         ),
         html.P(
             [
-                "ffbot is a Yahoo Fantasy Football assistant that gathers player projections "
-                "and helps compare potential roster moves. It brings player forecasts and "
-                "value-over-replacement analysis into one simple workflow."
+                "ffbot is a Yahoo Fantasy Football assistant that gathers player"
+                " projections and helps compare potential roster moves. It brings"
+                " player forecasts and value-over-replacement analysis into one simple"
+                " workflow."
             ],
             className="lead text-secondary mb-4",
         ),
@@ -23,17 +24,14 @@ about = dbc.Container(
             [
                 dbc.Col(
                     dbc.Card(
-                        dbc.CardBody(
-                            [
-                                html.H2(
-                                    "Collect projections", className="h5 fw-semibold"
-                                ),
-                                html.P(
-                                    "Scrape the current player pool and weekly Yahoo projections.",
-                                    className="text-secondary mb-0",
-                                ),
-                            ]
-                        ),
+                        dbc.CardBody([
+                            html.H2("Collect projections", className="h5 fw-semibold"),
+                            html.P(
+                                "Scrape the current player pool and weekly Yahoo"
+                                " projections.",
+                                className="text-secondary mb-0",
+                            ),
+                        ]),
                         className="h-100 border-0 shadow-sm",
                     ),
                     md=4,
@@ -41,17 +39,16 @@ about = dbc.Container(
                 ),
                 dbc.Col(
                     dbc.Card(
-                        dbc.CardBody(
-                            [
-                                html.H2(
-                                    "Review the player pool", className="h5 fw-semibold"
-                                ),
-                                html.P(
-                                    "Load a saved CSV, browse the available players, and filter by column values.",
-                                    className="text-secondary mb-0",
-                                ),
-                            ]
-                        ),
+                        dbc.CardBody([
+                            html.H2(
+                                "Review the player pool", className="h5 fw-semibold"
+                            ),
+                            html.P(
+                                "Load a saved CSV, browse the available players,"
+                                " and filter by column values.",
+                                className="text-secondary mb-0",
+                            ),
+                        ]),
                         className="h-100 border-0 shadow-sm",
                     ),
                     md=4,
@@ -59,17 +56,14 @@ about = dbc.Container(
                 ),
                 dbc.Col(
                     dbc.Card(
-                        dbc.CardBody(
-                            [
-                                html.H2(
-                                    "Compare roster moves", className="h5 fw-semibold"
-                                ),
-                                html.P(
-                                    "Use projected points and value over replacement to evaluate adds and drops.",
-                                    className="text-secondary mb-0",
-                                ),
-                            ]
-                        ),
+                        dbc.CardBody([
+                            html.H2("Compare roster moves", className="h5 fw-semibold"),
+                            html.P(
+                                "Use projected points and value over replacement to"
+                                " evaluate adds and drops.",
+                                className="text-secondary mb-0",
+                            ),
+                        ]),
                         className="h-100 border-0 shadow-sm",
                     ),
                     md=4,

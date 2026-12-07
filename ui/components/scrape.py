@@ -11,153 +11,145 @@ from app import LEAGUE, app
 
 def scrape_layout(columns=None, data=None, week=None):
     data = data or []
-    return html.Div(
-        [
-            html.H2("Scrape player data", className="h4 fw-semibold mb-3"),
+    return html.Div([
+        html.H2("Scrape player data", className="h4 fw-semibold mb-3"),
+        dbc.Row(
+            [
+                dbc.Col(
+                    dbc.Button(
+                        "Scrape",
+                        color="primary",
+                        id="scrape-scrape-button",
+                    ),
+                    width="auto",
+                ),
+                dbc.Col(
+                    dbc.Button(
+                        "Load CSV",
+                        color="secondary",
+                        outline=True,
+                        id="scrape-load-button",
+                    ),
+                    width="auto",
+                ),
+            ],
+            className="g-2 mb-3",
+        ),
+        dbc.Modal(
+            [
+                dbc.ModalHeader(dbc.ModalTitle("Select scraped data")),
+                dbc.ModalBody([
+                    html.Div(id="scrape-file-picker-message"),
+                    dcc.RadioItems(id="scrape-file-picker-options"),
+                ]),
+                dbc.ModalFooter([
+                    dbc.Button("Cancel", id="scrape-cancel-load", color="secondary"),
+                    dbc.Button(
+                        "Load selected",
+                        id="scrape-confirm-load",
+                        color="primary",
+                    ),
+                ]),
+            ],
+            id="scrape-file-picker",
+            is_open=False,
+        ),
+        dbc.Collapse(
+            dbc.Progress(
+                value=100,
+                label="Scraping…",
+                animated=True,
+                striped=True,
+            ),
+            id="scrape-progress-collapse",
+            is_open=False,
+            className="mb-2",
+        ),
+        html.Div(id="scrape-status", className="small text-secondary mt-2 mb-3"),
+        dbc.Collapse(
+            dbc.Progress(
+                value=100,
+                label="Loading…",
+                animated=True,
+                striped=True,
+            ),
+            id="load-progress-collapse",
+            is_open=False,
+            className="mb-2",
+        ),
+        dbc.Collapse(
             dbc.Row(
                 [
                     dbc.Col(
-                        dbc.Button(
-                            "Scrape",
-                            color="primary",
-                            id="scrape-scrape-button",
-                        ),
-                        width="auto",
+                        [
+                            dbc.Label("Column", className="small fw-semibold"),
+                            dcc.Dropdown(
+                                id="scrape-filter-column",
+                                placeholder="Select a column",
+                                clearable=False,
+                            ),
+                        ],
+                        md=4,
                     ),
                     dbc.Col(
-                        dbc.Button(
-                            "Load CSV",
-                            color="secondary",
-                            outline=True,
-                            id="scrape-load-button",
-                        ),
-                        width="auto",
-                    ),
-                ],
-                className="g-2 mb-3",
-            ),
-            dbc.Modal(
-                [
-                    dbc.ModalHeader(dbc.ModalTitle("Select scraped data")),
-                    dbc.ModalBody(
                         [
-                            html.Div(id="scrape-file-picker-message"),
-                            dcc.RadioItems(id="scrape-file-picker-options"),
-                        ]
-                    ),
-                    dbc.ModalFooter(
-                        [
-                            dbc.Button(
-                                "Cancel", id="scrape-cancel-load", color="secondary"
+                            dbc.Label("Values", className="small fw-semibold"),
+                            dcc.Dropdown(
+                                id="scrape-filter-values",
+                                placeholder="Select one or more values",
+                                multi=True,
                             ),
-                            dbc.Button(
-                                "Load selected",
-                                id="scrape-confirm-load",
-                                color="primary",
-                            ),
-                        ]
+                        ],
+                        md=8,
                     ),
                 ],
-                id="scrape-file-picker",
-                is_open=False,
+                id="scrape-filter-controls",
             ),
-            dbc.Collapse(
-                dbc.Progress(
-                    value=100,
-                    label="Scraping…",
-                    animated=True,
-                    striped=True,
-                ),
-                id="scrape-progress-collapse",
-                is_open=False,
-                className="mb-2",
-            ),
-            html.Div(id="scrape-status", className="small text-secondary mt-2 mb-3"),
-            dbc.Collapse(
-                dbc.Progress(
-                    value=100,
-                    label="Loading…",
-                    animated=True,
-                    striped=True,
-                ),
-                id="load-progress-collapse",
-                is_open=False,
-                className="mb-2",
-            ),
-            dbc.Collapse(
-                dbc.Row(
-                    [
-                        dbc.Col(
-                            [
-                                dbc.Label("Column", className="small fw-semibold"),
-                                dcc.Dropdown(
-                                    id="scrape-filter-column",
-                                    placeholder="Select a column",
-                                    clearable=False,
-                                ),
-                            ],
-                            md=4,
-                        ),
-                        dbc.Col(
-                            [
-                                dbc.Label("Values", className="small fw-semibold"),
-                                dcc.Dropdown(
-                                    id="scrape-filter-values",
-                                    placeholder="Select one or more values",
-                                    multi=True,
-                                ),
-                            ],
-                            md=8,
-                        ),
-                    ],
-                    id="scrape-filter-controls",
-                ),
-                id="scrape-filter-collapse",
-                is_open=bool(columns),
-                className="mb-3",
-            ),
-            html.Div(
-                [
-                    html.Span("Loaded data · Week "),
-                    dbc.Badge(week, id="week", color="secondary", className="ms-1"),
+            id="scrape-filter-collapse",
+            is_open=bool(columns),
+            className="mb-3",
+        ),
+        html.Div(
+            [
+                html.Span("Loaded data · Week "),
+                dbc.Badge(week, id="week", color="secondary", className="ms-1"),
+            ],
+            className="small text-secondary mb-2",
+        ),
+        html.Div(
+            dash_table.DataTable(
+                id="scrape-table",
+                columns=columns or [],
+                data=data,
+                filter_action="none",
+                page_action="native",
+                page_current=0,
+                page_size=10,
+                sort_action="native",
+                style_as_list_view=True,
+                style_data_conditional=[
+                    {"if": {"column_type": "text"}, "textAlign": "left"},
+                    {"if": {"row_index": "odd"}, "backgroundColor": "#f8fafc"},
                 ],
-                className="small text-secondary mb-2",
+                style_header_conditional=[
+                    {"if": {"column_type": "text"}, "textAlign": "left"}
+                ],
+                style_cell={
+                    "fontFamily": "system-ui, -apple-system, Segoe UI, sans-serif",
+                    "fontSize": "0.9rem",
+                    "padding": "0.7rem 0.85rem",
+                    "minWidth": "7rem",
+                },
+                style_header={
+                    "backgroundColor": "#f1f5f9",
+                    "color": "#334155",
+                    "fontWeight": "600",
+                    "borderBottom": "1px solid #cbd5e1",
+                },
             ),
-            html.Div(
-                dash_table.DataTable(
-                    id="scrape-table",
-                    columns=columns or [],
-                    data=data,
-                    filter_action="none",
-                    page_action="native",
-                    page_current=0,
-                    page_size=10,
-                    sort_action="native",
-                    style_as_list_view=True,
-                    style_data_conditional=[
-                        {"if": {"column_type": "text"}, "textAlign": "left"},
-                        {"if": {"row_index": "odd"}, "backgroundColor": "#f8fafc"},
-                    ],
-                    style_header_conditional=[
-                        {"if": {"column_type": "text"}, "textAlign": "left"}
-                    ],
-                    style_cell={
-                        "fontFamily": "system-ui, -apple-system, Segoe UI, sans-serif",
-                        "fontSize": "0.9rem",
-                        "padding": "0.7rem 0.85rem",
-                        "minWidth": "7rem",
-                    },
-                    style_header={
-                        "backgroundColor": "#f1f5f9",
-                        "color": "#334155",
-                        "fontWeight": "600",
-                        "borderBottom": "1px solid #cbd5e1",
-                    },
-                ),
-                className="table-responsive",
-            ),
-        ]
-    )
+            className="table-responsive",
+        ),
+    ])
 
 
 @app.callback(
